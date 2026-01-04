@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>متطلبات ترخيص منشأة الطب النووي | هيئة حماية البيئة</title>
+  <meta name="description" content="نموذج إلكتروني لمتطلبات ترخيص منشأة الطب النووي - حفظ محلي ومعاينة جدول وتصدير CSV">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="wrap">
+    <!-- HEADER -->
+    <header>
+      <div class="row">
+        <div class="brand">
+          <div class="logo">EPA</div>
+          <div>
+            <h1>متطلبات ترخيص منشأة الطب النووي</h1>
+            <p>هيئة حماية البيئة في إقليم كردستان - العراق</p>
+          </div>
+        </div>
+        <div class="status">
+          <div class="pill" title="عدد السجلات المخزنة محلياً">
+            <span class="dot ok"></span>
+            <span>السجل: <b id="entriesCount">0</b></span>
+          </div>
+          <div class="pill" title="حالة إدخال النموذج الحالي">
+            <span class="dot warn" id="validDot"></span>
+            <span>جاهزية الإدخال: <b id="validText">غير مكتمل</b></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- FORM SECTION -->
+      <section class="card" aria-label="النموذج">
+        <div class="hd">
+          <div>
+            <h2>إدخال جديد</h2>
+            <small class="muted">بعد الضغط على <b>تسجيل البيانات</b> يتم تفريغ الحقول، بينما تبقى السجلات محفوظة وتُعرض
+              في الجدول.</small>
+          </div>
+          <div class="row2">
+            <button class="btn secondary" id="btnTogglePreview" type="button">عرض/إخفاء جدول المعاينة</button>
+            <button class="btn danger" id="btnClearAll" type="button" title="يمسح كل السجلات المخزنة محلياً">مسح السجل
+              بالكامل</button>
+          </div>
+        </div>
+
+        <div class="bd">
+          <form id="epaForm" autocomplete="off">
+            <!-- SECTION 1: معلومات المنشأة -->
+            <details open>
+              <summary>
+                <span>1) معلومات المنشأة</span>
+                <span class="muted">أساسي</span>
+              </summary>
+              <div class="section">
+                <p class="hint">
+                  حقول هذه الصفحة مأخوذة من نموذج المتطلبات (نوع الترخيص، اسم/عنوان المنشأة، البريد الإلكتروني، اسم القسم،
+                  رقم وتاريخ كتاب وزارة الصحة، والشخص المسؤول).
+                </p>
+                <div class="grid">
+                  <div>
+                    <label class="req" for="requestType">نوع الترخيص</label>
+                    <select id="requestType" required>
+                      <option value="">— اختر —</option>
+                      <option>تجديد</option>
+                      <option>تعديل</option>
+</select>
+                  </div>
+                  <div>
+                    <label class="req" for="deptName">اسم القسم</label>
+                    <input id="deptName" required placeholder="مثال: قسم الوقاية من الإشعاع" />
+                  </div>
+
+                  <div>
+                    <label class="req" for="facilityName">اسم المنشأة</label>
+                    <input id="facilityName" required placeholder="اسم المنشأة" />
+                  </div>
+                  <div>
+                    <label class="req" for="facilityAddress">عنوان المنشأة</label>
+                    <input id="facilityAddress" required placeholder="العنوان التفصيلي" />
+                  </div>
+
+                  <div>
+                    <label class="req" for="facilityEmail">البريد الإلكتروني</label>
+                    <input id="facilityEmail" type="email" required placeholder="name@example.com" />
+                  </div>
+                  <div>
+                    <label class="req" for="mohLetter">رقم وتاريخ كتاب وزارة الصحة</label>
+                    <input id="mohLetter" required placeholder="رقم الكتاب — التاريخ" />
+                  </div>
+
+                  <div>
+                    <label class="req" for="responsibleName">الشخص المسؤول (الاسم الكامل)</label>
+                    <input id="responsibleName" required placeholder="الاسم الكامل" />
+                  </div>
+                  <div>
+                    <label class="req" for="responsiblePhone">رقم الموبايل</label>
+                    <input id="responsiblePhone" inputmode="tel" required placeholder="07xx xxx xxxx" />
+                  </div>
+
+                  <div>
+                    <label for="responsibleEmail">البريد الإلكتروني للشخص المسؤول</label>
+                    <input id="responsibleEmail" type="email" placeholder="اختياري" />
+                  </div>
+                  <div>
+                    <label for="notesGeneral">ملاحظات عامة</label>
+                    <textarea id="notesGeneral" placeholder="اختياري"></textarea>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- SECTION 2: معلومات مسؤول الوقاية من الإشعاع -->
+            <details>
+              <summary>
+                <span>2) معلومات مسؤول الوقاية من الإشعاع</span>
+                <span class="muted">بيانات المسؤول</span>
+              </summary>
+              <div class="section">
+                <div class="grid">
+                  <div>
+                    <label class="req" for="rsoName">الاسم الكامل</label>
+                    <input id="rsoName" required />
+                  </div>
+                  <div>
+                    <label class="req" for="rsoPhone">رقم الموبايل</label>
+                    <input id="rsoPhone" inputmode="tel" required />
+                  </div>
+                  <div>
+                    <label class="req" for="rsoEmail">البريد الإلكتروني</label>
+                    <input id="rsoEmail" type="email" required />
+                  </div>
+                  <div>
+                    <label class="req" for="rsoDegree">الدرجة العلمية</label>
+                    <input id="rsoDegree" required placeholder="مثال: بكالوريوس / ماجستير / دكتوراه" />
+                  </div>
+                  <div>
+                    <label class="req" for="rsoSpec">الشهادة والاختصاص</label>
+                    <input id="rsoSpec" required placeholder="مثال: فيزياء طبية / وقاية إشعاعية / ..." />
+                  </div>
+                  <div>
+                    <label for="rsoExp">الخبرة والمؤهلات</label>
+                    <textarea id="rsoExp" placeholder="اختياري"></textarea>
+                  </div>
+                  <div>
+                    <label for="rsoAttach">المرفقات (أسماء الملفات فقط)</label>
+                    <input id="rsoAttach" type="file" multiple />
+                    <div class="tiny">يتم حفظ أسماء الملفات فقط داخل السجل (ليس محتوى الملفات).</div>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- SECTION 3: معلومات الفيزيائي -->
+            <details>
+              <summary>
+                <span>3) معلومات الفيزيائي</span>
+                <span class="muted">بيانات الفيزيائي</span>
+              </summary>
+              <div class="section">
+                <div class="grid">
+                  <div>
+                    <label class="req" for="physName">الاسم الكامل</label>
+                    <input id="physName" required />
+                  </div>
+                  <div>
+                    <label class="req" for="physPhone">رقم الموبايل</label>
+                    <input id="physPhone" inputmode="tel" required />
+                  </div>
+                  <div>
+                    <label class="req" for="physEmail">البريد الإلكتروني</label>
+                    <input id="physEmail" type="email" required />
+                  </div>
+                  <div>
+                    <label class="req" for="physDegree">الدرجة العلمية</label>
+                    <input id="physDegree" required />
+                  </div>
+                  <div>
+                    <label class="req" for="physSpec">الشهادة والاختصاص</label>
+                    <input id="physSpec" required />
+                  </div>
+                  <div>
+                    <label for="physExp">الخبرة والمؤهلات</label>
+                    <textarea id="physExp" placeholder="اختياري"></textarea>
+                  </div>
+                  <div>
+                    <label for="physAttach">المرفقات (أسماء الملفات فقط)</label>
+                    <input id="physAttach" type="file" multiple />
+                  </div>
+                </div>
+              </div>
+            </details>
+
+
+            <!-- SECTION 4: معلومات التقنين / المصادر / البرامج -->
+            <details>
+              <summary>
+                <span>4) معلومات التقنين + المصادر + القياسات + البرامج</span>
+                <span class="muted">جداول</span>
+              </summary>
+              <div class="section">
+                <p class="hint">
+                  يمكنك إضافة عدد غير محدود من التقنيين عبر زر <span class="kbd">إضافة تقني</span>.
+                </p>
+
+                <div class="row2" style="justify-content:space-between;margin-bottom:10px">
+                  <div class="tiny">جدول التقنيين</div>
+                  <button class="btn green" id="addTechnicianRow" type="button">＋ إضافة تقني</button>
+                </div>
+
+                <div class="tableWrap" aria-label="جدول التقنيين">
+                  <table id="techniciansTable">
+                    <thead>
+                      <tr>
+                        <th style="width:70px">العدد</th>
+                        <th>الاسم الكامل</th>
+                        <th style="width:140px">الهاتف</th>
+                        <th style="width:220px">البريد الإلكتروني</th>
+                        <th style="width:260px">مرفقات</th>
+                        <th style="width:90px">إجراء</th>
+</tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+
+                <div class="hr"></div>
+
+                <div class="grid">
+                  <div>
+                    <label for="isotopeType">نوع النظير المشع</label>
+                    <input id="isotopeType" placeholder="مثال: Tc-99m" />
+                  </div>
+                  <div>
+                    <label for="activity">النشاط الإشعاعي</label>
+                    <input id="activity" placeholder="مثال: 100 mCi" />
+                  </div>
+                  <div>
+                    <label for="physicalForm">الشكل الفيزيائي</label>
+                    <input id="physicalForm" placeholder="سائل / صلب / ..." />
+                  </div>
+                  <div>
+                    <label for="manufacturer">الشركة المصنعة — الدولة</label>
+                    <input id="manufacturer" placeholder="Company — Country" />
+                  </div>
+                  <div>
+                    <label for="supplier">الجهة الموردة — الدولة</label>
+                    <input id="supplier" placeholder="Supplier — Country" />
+                  </div>
+                  <div>
+                    <label for="sourceContainers">حاويات المصادر (وصف)</label>
+                    <textarea id="sourceContainers" placeholder="وصف الحاوية الخاصة بحفظ المصدر"></textarea>
+                  </div>
+                </div>
+
+                <div class="hr"></div>
+
+                <div class="tiny" style="margin-bottom:8px">جدول المعدات (يوجد/لايوجد + العدد)</div>
+                <div class="tableWrap">
+                  <table id="equipmentTable">
+                    <thead>
+                      <tr>
+                        <th>المعدة</th>
+                        <th style="width:150px">يوجد؟</th>
+                        <th style="width:140px">العدد</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+
+                <div class="hr"></div>
+
+                <div class="row2" style="justify-content:space-between;margin-bottom:10px">
+                  <div class="tiny">جدول القياسات (حقول مفتوحة)</div>
+                  <button class="btn green" id="addMeasurementRow" type="button">＋ إضافة قياس</button>
+                </div>
+
+                <div class="tableWrap" aria-label="جدول القياسات">
+                  <table id="measurementsTable">
+                    <thead>
+                      <tr>
+                        <th>القياسات</th>
+                        <th style="width:150px">التاريخ</th>
+                        <th>موقع القياس</th>
+                        <th>الجهاز المستخدم</th>
+                        <th style="width:150px">ضمن الحدود</th>
+                        <th style="width:150px">تجاوز الحدود</th>
+                        <th style="width:90px">إجراء</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+
+                <div class="hr"></div>
+
+                <div class="grid">
+                  <div>
+                    <label for="personalMonitoring">هل توجد وسائل مراقبة فردية؟</label>
+                    <select id="personalMonitoring">
+                      <option value="">— اختر —</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="qualityProgram">هل لدى المنشأة برنامج ضبط الجودة للأجهزة والمصادر المشعة؟</label>
+                    <select id="qualityProgram">
+                      <option value="">— اختر —</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="qualityReportAttach">إرفاق نسخة من تقرير ضمان الجودة (أسماء ملفات)</label>
+                    <input id="qualityReportAttach" type="file" multiple />
+                  </div>
+                  <div>
+                    <label for="maintenanceProgram">هل لدى المنشأة برنامج لصيانة أجهزة التصوير وقياس الجرعات؟</label>
+                    <select id="maintenanceProgram">
+                      <option value="">— اختر —</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="acceptanceProcedure">هل يتم استلام المصدر المشع وفق برنامج وإجراءات محددة؟</label>
+                    <select id="acceptanceProcedure">
+                      <option value="">— اختر —</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="storageDefined">هل أماكن التخزين محددة بشكل صحيح؟</label>
+                    <select id="storageDefined">
+                      <option value="">— اختر —</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="safetyProceduresAttach">نسخة إجراءات الأمان والتشغيل (أسماء ملفات)</label>
+                    <input id="safetyProceduresAttach" type="file" multiple />
+                  </div>
+                  <div>
+                    <label for="photosAttach">تحميل الصور والمستندات (أسماء ملفات)</label>
+                    <input id="photosAttach" type="file" multiple />
+                  </div>
+                </div>
+
+              </div>
+            </details>
+
+            <!-- SECTION 5: حماية المريض + تحديد المرضى -->
+            <details>
+              <summary>
+                <span>5) حماية المريض + تحديد المرضى</span>
+                <span class="muted">نعم/لا + جدول</span>
+              </summary>
+              <div class="section">
+                <div class="grid">
+                  <div>
+                    <label for="supervisionDefined">هل يتم تحديد مسؤوليات الإشراف على التعرض الطبي؟</label>
+                    <select id="supervisionDefined">
+                      <option value="">— اختر —</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="medicalBySpecialist">هل يتم العلاج الطبي من طبيب مختص حصراً؟</label>
+                    <select id="medicalBySpecialist">
+                      <option value="">— اختر —</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="doctorSupervises">هل يشرف الطبيب المسؤول على عملية العلاج للمريض؟</label>
+                    <select id="doctorSupervises">
+                      <option value="">— اختر —</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="patientInstructions">هل يتم تزويد المرضى بالتعليمات اللازمة؟</label>
+                    <select id="patientInstructions">
+                      <option value="">— اختر —</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="patientDischarge">هل يتم تخريج المرضى وفق المحددات؟</label>
+                    <select id="patientDischarge">
+                      <option value="">— اختر —</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="patientAttach">مرفقات (أسماء ملفات)</label>
+                    <input id="patientAttach" type="file" multiple />
+                  </div>
+                </div>
+
+                <div class="hr"></div>
+
+                <div class="row2" style="justify-content:space-between;margin-bottom:10px">
+                  <div class="tiny">جدول المرضى (قابل للإضافة)</div>
+                  <button class="btn green" id="addPatientRow" type="button">＋ إضافة مريض</button>
+                </div>
+
+                <div class="tableWrap" aria-label="جدول المرضى">
+                  <table id="patientsTable">
+                    <thead>
+                      <tr>
+                        <th>الاسم الكامل</th>
+                        <th>الملف الخاص بالمريض</th>
+                        <th>علامات</th>
+                        <th style="width:240px">صورة المريض</th>
+                        <th style="width:90px">إجراء</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+
+            <!-- SECTION 6: نظام السجلات -->
+            <details>
+              <summary>
+                <span>6) نظام السجلات</span>
+                <span class="muted">نعم/لا</span>
+              </summary>
+              <div class="section">
+                <p class="hint">اختر (نعم/لا) وفق سجلات المنشأة.</p>
+                <div class="grid">
+                  <div><label for="regSourceReceipt">سجل استلام المصادر المشعة</label>
+                    <select id="regSourceReceipt">
+                      <option value="">—</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div><label for="regPersonalMonitoring">سجل المراقبة الفردية</label>
+                    <select id="regPersonalMonitoring">
+                      <option value="">—</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div><label for="regCalibrationSurvey">سجل معايرة أجهزة المسح وأجهزة قياس الجرعة</label>
+                    <select id="regCalibrationSurvey">
+                      <option value="">—</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div><label for="regQA">سجل ضمان الجودة والمعايرة الدورية لأجهزة التصوير</label>
+                    <select id="regQA">
+                      <option value="">—</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div><label for="regMedicalExposure">سجل التعرض الطبي</label>
+                    <select id="regMedicalExposure">
+                      <option value="">—</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div><label for="regHealthMonitoring">سجل المراقبة الصحية للعاملين</label>
+                    <select id="regHealthMonitoring">
+                      <option value="">—</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div><label for="regTraining">سجل تدريب العاملين في مجال الوقاية من الإشعاع</label>
+                    <select id="regTraining">
+                      <option value="">—</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                  <div><label for="regMaintenance">سجل الصيانة الدورية لأجهزة قياس الجرعات وأجهزة التصوير</label>
+                    <select id="regMaintenance">
+                      <option value="">—</option>
+                      <option>نعم</option>
+                      <option>لا</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- SECTION 7: الموقع الجغرافي -->
+            <details>
+              <summary>
+                <span>7) الموقع الجغرافي (X,Y)</span>
+                <span class="muted">خريطة</span>
+              </summary>
+              <div class="section">
+                <p class="hint">
+                  اضغط على الخريطة لتسجيل الإحداثيات تلقائياً. هنا يتم اعتماد الإحداثيات الجغرافية WGS84:
+                  <b>X = خط الطول (Longitude)</b> و <b>Y = خط العرض (Latitude)</b>.
+                </p>
+
+                <div class="grid">
+                  <div>
+                    <label class="req" for="coordX">X (Longitude)</label>
+                    <input id="coordX" required readonly placeholder="اضغط على الخريطة" />
+                  </div>
+                  <div>
+                    <label class="req" for="coordY">Y (Latitude)</label>
+                    <input id="coordY" required readonly placeholder="اضغط على الخريطة" />
+                  </div>
+                </div>
+
+                <div style="height:10px"></div>
+
+                <div class="map" id="mapBox" aria-label="الخريطة">
+                  <div class="mapOverlay">
+                    <div class="chip">🗺️ اضغط لتحديد الموقع</div>
+                    <button class="btn secondary" type="button" id="btnGeo"
+                      style="border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.12); color:#fff">
+                      📍 استخدم موقعي الحالي
+                    </button>
+                  </div>
+
+                  <iframe id="mapFrame" title="خريطة تفاعلية"
+                    srcdoc="<!DOCTYPE html><html><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width, initial-scale=1'/><link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'/><style>html,body,#m{height:100%;margin:0}.leaflet-control-attribution{font-size:11px}</style></head><body><div id='m'></div><script src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'></script><script>const m=L.map('m',{zoomControl:true}).setView([36.19,44.01],9);const esri=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}).addTo(m);const labels=L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:''}).addTo(m);let marker;function setMarker(latlng){if(marker)marker.remove();marker=L.marker(latlng).addTo(m)}m.on('click',(e)=>{const{lat,lng}=e.latlng;setMarker(e.latlng);parent.postMessage({type:'EPA_COORD',x:lng,y:lat},'*')});window.addEventListener('message',(ev)=>{if(!ev.data||ev.data.type!=='EPA_FLY')return;const{lat,lng,zoom}=ev.data;m.setView([lat,lng],zoom||15);setMarker({lat,lng})});</script></body></html>"></iframe>
+                </div>
+              </div>
+            </details>
+
+            <div class="hr"></div>
+
+            <div class="row2" style="justify-content:space-between; gap:12px">
+              <div class="tiny">
+                سيتم حفظ السجلات في <span class="kbd">LocalStorage</span> داخل المتصفح. لتصديرها استخدم زر CSV.
+              </div>
+              <div class="row2">
+                <button class="btn secondary" id="btnResetForm" type="button">تفريغ الحقول</button>
+                <button class="btn" id="btnSave" type="submit" disabled>تسجيل البيانات</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- PREVIEW / EXPORT SECTION -->
+      <aside class="card" id="previewCard" aria-label="المعاينة والتصدير" style="display:none">
+        <div class="hd">
+          <div>
+            <h2>معاينة السجل</h2>
+            <small class="muted">تأكد من السجلات قبل التحميل بصيغة CSV.</small>
+          </div>
+          <div class="row2">
+            <button class="btn green" id="btnExport" type="button" disabled>⬇︎ تحميل CSV</button>
+          </div>
+        </div>
+        <div class="bd">
+          <div class="tiny" style="margin-bottom:10px">
+            <span class="tag">آخر تحديث: <span id="lastUpdate">—</span></span>
+          </div>
+          <div class="tableWrap">
+            <table id="entriesTable" style="min-width: 980px">
+              <thead>
+                <tr>
+                  <th style="width:70px">#</th>
+                  <th style="width:180px">الوقت</th>
+                  <th>اسم المنشأة</th>
+                  <th style="width:140px">نوع الترخيص</th>
+                  <th style="width:130px">المسؤول</th>
+                  <th style="width:120px">X</th>
+                  <th style="width:120px">Y</th>
+                  <th style="width:110px">تفاصيل</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="row2" style="justify-content:space-between">
+            <div class="tiny muted">
+              ملاحظة: الجداول الداخلية (التقنيون/القياسات/المرضى) تُحفظ داخل CSV كنص مُلخّص داخل خلية واحدة لكل سجل.
+            </div>
+            <button class="btn secondary" id="btnDownloadJSON" type="button">تحميل JSON (اختياري)</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      This Application developed By Dr.Sameer Akreyi @075-4527139
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <div class="ticon">✓</div>
+    <div>
+      <strong id="toastTitle">تم</strong>
+      <div id="toastMsg">…</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
